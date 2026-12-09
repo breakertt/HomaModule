@@ -8,6 +8,9 @@
 #include "homa_offload.h"
 #include "homa_qdisc.h"
 
+#include <linux/inetdevice.h>
+#include <net/addrconf.h>
+
 DEFINE_PER_CPU(struct homa_offload_core, homa_offload_core);
 
 #define CORES_TO_CHECK 4
@@ -202,6 +205,23 @@ struct sk_buff *homa_gso_segment(struct sk_buff *skb,
 }
 
 /**
+ * homa_gro_is_local() - Returns true if @skb is addressed to this host,
+ * that is, its destination is an address in the network namespace of the
+ * device that received it.
+ * @skb:   Incoming Homa packet; its network header must be set.
+ * Return: See above.
+ */
+static bool homa_gro_is_local(struct sk_buff *skb)
+{
+	struct net *net = dev_net(skb->dev);
+
+	if (skb_is_ipv6(skb))
+		return ipv6_chk_addr(net, &ipv6_hdr(skb)->daddr, skb->dev,
+				     0);
+	return __ip_dev_find(net, ip_hdr(skb)->daddr, false);
+}
+
+/**
  * homa_gro_receive() - Invoked for each input packet at a very low
  * level in the stack to perform GRO. However, this code does GRO in an
  * unusual way: it simply aggregates all packets targeted to a particular
@@ -257,6 +277,19 @@ struct sk_buff *homa_gro_receive(struct list_head *held_list,
 	// }
 
 	h_new = (struct homa_data_hdr *)skb_transport_header(skb);
+
+	/* Only merge or bypass packets addressed to this host. Any other
+	 * packet is for another host or another network namespace (e.g. a
+	 * container behind this host) and must be left to the IP layer: a
+	 * merged packet can hold packets for several destinations and
+	 * can't be segmented on the forward path, and homa_softirq would
+	 * look a bypassed packet up in this host's namespace.
+	 */
+	if (!homa_gro_is_local(skb)) {
+		NAPI_GRO_CB(skb)->flush = 1;
+		return NULL;
+	}
+
 	offload_core = &per_cpu(homa_offload_core, smp_processor_id());
 	busy = (now - READ_ONCE(offload_core->last_gro)) < homa->gro_busy_cycles;
 	WRITE_ONCE(offload_core->last_active, now);
