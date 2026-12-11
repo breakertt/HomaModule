@@ -458,24 +458,28 @@ void homa_grant_insert_grantable(struct homa_grant *grant, struct homa_rpc *rpc)
 	__must_hold(rpc->hsk->homa->grant->lock)
 {
 	struct homa_peer *peer = rpc->route->peer;
+	struct list_head *pos = &peer->grantable_rpcs;
 	struct homa_rpc *other;
 
 	if (!test_bit(RPC_GRANTABLE, &rpc->flags))
 		return;
 
 	/* Insert @rpc in the right place in the grantable_rpcs list for
-	 * its peer.
+	 * its peer. A new message usually ranks last, so check the last
+	 * entry before walking the list.
 	 */
-	list_for_each_entry(other, &peer->grantable_rpcs, grantable_links) {
-		if (homa_grant_outranks(rpc, other)) {
-			list_add_tail(&rpc->grantable_links,
-				      &other->grantable_links);
-			goto position_peer;
+	if (!list_empty(pos) &&
+	    homa_grant_outranks(rpc, list_last_entry(pos, struct homa_rpc,
+						     grantable_links))) {
+		list_for_each_entry(other, &peer->grantable_rpcs,
+				    grantable_links) {
+			if (homa_grant_outranks(rpc, other)) {
+				pos = &other->grantable_links;
+				break;
+			}
 		}
 	}
-	list_add_tail(&rpc->grantable_links, &peer->grantable_rpcs);
-
-position_peer:
+	list_add_tail(&rpc->grantable_links, pos);
 	homa_grant_adjust_peer(grant, peer);
 }
 

@@ -673,6 +673,24 @@ TEST_F(homa_grant, homa_grant_insert_grantable__insert_in_peer_list)
 		     "id 300 remaining 800000",
 		     unit_log_grantables(&self->homa));
 }
+TEST_F(homa_grant, homa_grant_insert_grantable__equal_remaining_in_birth_order)
+{
+	struct homa_rpc *rpc1, *rpc2, *rpc3;
+
+	rpc1 = test_rpc(self, 100, self->server_ip, 100000);
+	rpc2 = test_rpc(self, 200, self->server_ip, 100000);
+	rpc3 = test_rpc(self, 300, self->server_ip, 100000);
+	rpc1->msgin.birth = 1000;
+	rpc2->msgin.birth = 2000;
+	rpc3->msgin.birth = 3000;
+	homa_grant_insert_grantable(self->homa.grant, rpc2);
+	homa_grant_insert_grantable(self->homa.grant, rpc1);
+	homa_grant_insert_grantable(self->homa.grant, rpc3);
+	EXPECT_STREQ("peer 1.2.3.4: id 100 remaining 100000 "
+		     "id 200 remaining 100000 "
+		     "id 300 remaining 100000",
+		     unit_log_grantables(&self->homa));
+}
 TEST_F(homa_grant, homa_grant_insert_grantable__insert_peer_in_grantable_peers)
 {
 	homa_grant_insert_grantable(self->homa.grant,
