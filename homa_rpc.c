@@ -157,7 +157,6 @@ struct homa_rpc *homa_rpc_alloc_server(struct homa_sock *hsk,
 		goto error;
 	}
 
-	/* Must be initialized before any errors can occur in this function. */
 	INIT_LIST_HEAD(&srpc->buf_links);
 	INIT_LIST_HEAD(&srpc->tx_inactive_links);
 
@@ -184,16 +183,6 @@ struct homa_rpc *homa_rpc_alloc_server(struct homa_sock *hsk,
 	srpc->resend_timer_ticks = hsk->homa->timer_ticks;
 	srpc->magic = HOMA_RPC_MAGIC;
 	srpc->start_time = homa_clock();
-#ifndef __STRIP__ /* See strip.py */
-	tt_record2("Incoming message for id %d has %d unscheduled bytes",
-		   srpc->id, ntohl(h->incoming));
-	err = homa_message_in_init(srpc, ntohl(h->msg_length),
-				   ntohl(h->incoming));
-#else /* See strip.py */
-	err = homa_message_in_init(srpc, ntohl(h->msg_length));
-#endif /* See strip.py */
-	if (err != 0)
-		goto error;
 
 	/* Initialize fields that require socket to be locked. */
 	homa_sock_lock(hsk);
@@ -205,16 +194,29 @@ struct homa_rpc *homa_rpc_alloc_server(struct homa_sock *hsk,
 	hlist_add_head(&srpc->hash_links, &bucket->rpcs);
 	list_add_tail_rcu(&srpc->active_links, &hsk->active_rpcs);
 	homa_sock_unlock(hsk);
+
+	/* Only a hashed RPC may wait for buffer space: the wakeup worker
+	 * can hold a reference, which homa_rpc_reap respects.
+	 */
+#ifndef __STRIP__ /* See strip.py */
+	tt_record2("Incoming message for id %d has %d unscheduled bytes",
+		   srpc->id, ntohl(h->incoming));
+	err = homa_message_in_init(srpc, ntohl(h->msg_length),
+				   ntohl(h->incoming));
+#else /* See strip.py */
+	err = homa_message_in_init(srpc, ntohl(h->msg_length));
+#endif /* See strip.py */
+	if (err != 0) {
+		homa_rpc_end(srpc);
+		homa_rpc_unlock(srpc);
+		return ERR_PTR(err);
+	}
 	INC_METRIC(requests_received, 1);
 	return srpc;
 
 error:
-	if (srpc) {
-		homa_pool_unlink(srpc);
-		homa_pool_release(srpc);
-		if (srpc->route)
-			homa_route_release(srpc->route);
-	}
+	if (srpc && srpc->route)
+		homa_route_release(srpc->route);
 	homa_bucket_unlock(bucket, id);
 	kfree(srpc);
 	return ERR_PTR(err);

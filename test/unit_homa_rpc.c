@@ -17,6 +17,30 @@
 #define n(x) htons(x)
 #define N(x) htonl(x)
 
+static struct homa_sock *hook_hsk;
+static struct homa_rpc *hook_rpc;
+
+/* Once the new RPC waits for buffer space: homa_pool_wakeup_worker takes it
+ * off the list with a reference (then waits for the RPC lock), and the
+ * socket is shut down.
+ */
+static void wakeup_worker_hook(char *id)
+{
+	struct homa_pool *pool;
+
+	if (strcmp(id, "unlock") != 0 || !hook_hsk)
+		return;
+	pool = hook_hsk->buffer_pool;
+	if (list_empty(&pool->waiting_for_bufs))
+		return;
+	hook_rpc = list_first_entry(&pool->waiting_for_bufs, struct homa_rpc,
+				    buf_links);
+	list_del_init(&hook_rpc->buf_links);
+	homa_rpc_hold(hook_rpc);
+	hook_hsk->shutdown = true;
+	hook_hsk = NULL;
+}
+
 FIXTURE(homa_rpc) {
 	struct in6_addr client_ip[1];
 	int client_port;
@@ -244,19 +268,42 @@ TEST_F(homa_rpc, homa_rpc_alloc_server__socket_shutdown)
 	EXPECT_EQ(0, unit_list_length(&self->hsk.active_rpcs));
 	self->hsk.shutdown = 0;
 }
-TEST_F(homa_rpc, homa_rpc_alloc_server__unlink_from_waiting_for_bufs_after_error)
+TEST_F(homa_rpc, homa_rpc_alloc_server__message_in_init_fails)
+{
+	struct homa_rpc *srpc;
+
+	self->data.msg_length = N(0);
+	srpc = homa_rpc_alloc_server(&self->hsk, self->client_ip,
+				     &self->data);
+	ASSERT_TRUE(IS_ERR(srpc));
+	EXPECT_EQ(EINVAL, -PTR_ERR(srpc));
+	EXPECT_EQ(0, unit_list_length(&self->hsk.active_rpcs));
+	EXPECT_EQ(1, unit_list_length(&self->hsk.dead_rpcs));
+}
+TEST_F(homa_rpc, homa_rpc_alloc_server__shutdown_while_wakeup_worker_holds_rpc)
 {
 	struct homa_rpc *srpc;
 
 	mock_check_bpool_leaks = false;
 	self->data.msg_length = N(1400);
 	self->hsk.buffer_pool->free_bpages = 0;
-	self->hsk.shutdown = 1;
+	hook_hsk = &self->hsk;
+	unit_hook_register(wakeup_worker_hook);
 	srpc = homa_rpc_alloc_server(&self->hsk, self->client_ip,
 				     &self->data);
-	EXPECT_TRUE(IS_ERR(srpc));
-	EXPECT_EQ(ESHUTDOWN, -PTR_ERR(srpc));
-	EXPECT_EQ(0, unit_list_length(&self->hsk.buffer_pool->waiting_for_bufs));
+	ASSERT_EQ(hook_rpc, srpc);
+	hook_rpc = NULL;
+	homa_rpc_unlock(srpc);
+
+	/* The rest of homa_pool_wakeup_worker. */
+	homa_rpc_lock(srpc);
+	EXPECT_EQ(RPC_INCOMING, srpc->state);
+	homa_rpc_unlock(srpc);
+	homa_rpc_put(srpc);
+
+	homa_rpc_lock(srpc);
+	homa_rpc_end(srpc);
+	homa_rpc_unlock(srpc);
 	self->hsk.shutdown = 0;
 }
 
