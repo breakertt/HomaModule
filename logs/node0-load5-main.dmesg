@@ -1,0 +1,352 @@
+[ 2670.593539] Homa module unloading
+[ 2670.593544] Homa cancelling TCP hijacking
+[ 2670.694503] Homa detaching from net namespace
+[ 2670.753814] Homa module loading
+[ 2670.754409] Homa structure sizes: homa_data_hdr 56, homa_seg_hdr 4, ack 10, route 320, peer 128, ip_hdr 20 flowi 88 ipv6_hdr 40, flowi6 88 tcp_sock 2368 homa_rpc 544 sk_buff 232 skb_shared_info 320 rcvmsg_control 88 union sockaddr_in_union 28 HOMA_MAX_BPAGES 16 NR_CPUS 8192 nr_cpu_ids 20, MAX_NUMNODES 1024
+[ 2670.754413] tt_init invoked, init 0, proc_file timetrace
+[ 2670.757862] homa_tx_pool_init found max NUMA node 0
+[ 2670.757868] Homa attaching to net namespace
+[ 2670.758071] Homa setting up TCP hijacking
+[ 2715.135458] workqueue: vmstat_shepherd hogged CPU for >10000us 5 times, consider switching to WQ_UNBOUND
+[ 2729.135150] workqueue: vmstat_shepherd hogged CPU for >10000us 7 times, consider switching to WQ_UNBOUND
+[ 2811.497862] watchdog: BUG: soft lockup - CPU#4 stuck for 24s! [homa_spin_serve:9963]
+[ 2811.497867] Modules linked in: homa(OE) nfsv3 nfs_acl nfs lockd grace netfs cfg80211 sunrpc binfmt_misc nls_iso8859_1 ipmi_ssif intel_rapl_msr intel_rapl_common intel_uncore_frequency intel_uncore_frequency_common sb_edac x86_pkg_temp_thermal intel_powerclamp coretemp kvm_intel kvm i2c_i801 irqbypass i2c_smbus rapl mgag200 serio_raw intel_cstate i2c_mux mlx5_fwctl i2c_algo_bit ioatdma fwctl lpc_ich dca ipmi_si acpi_power_meter acpi_ipmi acpi_tad ipmi_devintf ipmi_msghandler mac_hid sch_fq_codel dm_multipath msr efi_pstore nfnetlink dmi_sysfs ip_tables x_tables autofs4 btrfs blake2b_generic raid10 raid456 async_raid6_recov async_memcpy async_pq async_xor async_tx xor raid6_pq raid1 raid0 linear mlx5_ib ib_uverbs macsec ib_core mlx5_core vga16fb polyval_clmulni mlxfw ghash_clmulni_intel psmouse vgastate psample ahci tls libahci pci_hyperv_intf wmi aesni_intel [last unloaded: homa(OE)]
+[ 2811.497914] CPU: 4 UID: 0 PID: 9963 Comm: homa_spin_serve Tainted: G           OEL      6.17.8-061708-generic #202511132139 PREEMPT(voluntary) 
+[ 2811.497918] Tainted: [O]=OOT_MODULE, [E]=UNSIGNED_MODULE, [L]=SOFTLOCKUP
+[ 2811.497918] Hardware name: HP ProLiant XL170r Gen9/ProLiant XL170r Gen9, BIOS U14 02/17/2017
+[ 2811.497920] RIP: 0010:native_queued_spin_lock_slowpath+0x24e/0x330
+[ 2811.497926] Code: c2 01 41 c1 e0 10 41 c1 e2 12 45 09 d0 44 89 c0 c1 e8 10 66 87 41 02 89 c6 c1 e6 10 81 fe ff ff 00 00 77 50 31 f6 eb 02 f3 90 <8b> 01 66 85 c0 75 f7 44 39 c0 0f 84 88 00 00 00 c6 01 01 48 85 f6
+[ 2811.497928] RSP: 0018:ffffd4e400254970 EFLAGS: 00000202
+[ 2811.497930] RAX: 0000000000140101 RBX: ffff8ef4353baf80 RCX: ffff8ef4353baf80
+[ 2811.497931] RDX: ffff8f033f633780 RSI: 0000000000000000 RDI: ffff8ef4353baf80
+[ 2811.497932] RBP: ffffd4e400254998 R08: 0000000000140000 R09: ffff8f03a0072000
+[ 2811.497933] R10: 0000000000140000 R11: 0000000000000000 R12: 000000000000041c
+[ 2811.497934] R13: 004315739593e56d R14: ffffd4e400254a58 R15: ffff8ef41012dc00
+[ 2811.497936] FS:  000078bbcf3fc6c0(0000) GS:ffff8f03a0072000(0000) knlGS:0000000000000000
+[ 2811.497937] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+[ 2811.497938] CR2: 000078bbd14b8000 CR3: 00000001a5b44002 CR4: 00000000003726f0
+[ 2811.497940] Call Trace:
+[ 2811.497941]  <IRQ>
+[ 2811.497944]  _raw_spin_lock_bh+0x43/0x60
+[ 2811.497948]  homa_pool_lock_slow+0x5d/0x140 [homa]
+[ 2811.497960]  homa_pool_get_pages+0x112/0x1b0 [homa]
+[ 2811.497966]  homa_pool_alloc_msg+0x26b/0x4b0 [homa]
+[ 2811.497971]  ? ipv4_dst_check+0x41/0x80
+[ 2811.497975]  homa_message_in_init+0x70/0x3f0 [homa]
+[ 2811.497981]  homa_rpc_alloc_server+0x28d/0x5e0 [homa]
+[ 2811.497990]  homa_dispatch_pkts+0x792/0xa30 [homa]
+[ 2811.497998]  homa_softirq+0x31f/0x590 [homa]
+[ 2811.498005]  ? homa_softirq+0x31f/0x590 [homa]
+[ 2811.498011]  ? raw_v4_input+0x155/0x280
+[ 2811.498015]  ip_protocol_deliver_rcu+0x1e7/0x210
+[ 2811.498018]  ? ip_protocol_deliver_rcu+0x1e7/0x210
+[ 2811.498020]  ip_local_deliver_finish+0x86/0x110
+[ 2811.498023]  ip_local_deliver+0x65/0x110
+[ 2811.498025]  ? ip_rcv_finish_core+0xd6/0x370
+[ 2811.498028]  ip_rcv+0x186/0x1a0
+[ 2811.498031]  __netif_receive_skb_one_core+0x8d/0xa0
+[ 2811.498034]  __netif_receive_skb+0x16/0x70
+[ 2811.498035]  process_backlog+0x90/0x160
+[ 2811.498037]  __napi_poll+0x32/0x200
+[ 2811.498039]  ? __pfx_fq_flush_timeout+0x10/0x10
+[ 2811.498042]  net_rx_action+0x20b/0x3f0
+[ 2811.498044]  ? __pfx_fq_flush_timeout+0x10/0x10
+[ 2811.498048]  handle_softirqs+0xdc/0x330
+[ 2811.498052]  __do_softirq+0x10/0x18
+[ 2811.498054]  do_softirq.part.0+0x3f/0x80
+[ 2811.498056]  </IRQ>
+[ 2811.498057]  <TASK>
+[ 2811.498058]  __local_bh_enable_ip+0x6a/0x70
+[ 2811.498060]  _raw_spin_unlock_bh+0x1d/0x30
+[ 2811.498062]  page_pool_release_dma_index+0x6f/0xf0
+[ 2811.498066]  page_pool_return_netmem+0xe9/0x210
+[ 2811.498069]  ? __local_bh_enable_ip+0x6a/0x70
+[ 2811.498071]  page_pool_put_unrefed_netmem+0x4d3/0x570
+[ 2811.498074]  napi_pp_put_page+0xba/0x100
+[ 2811.498079]  skb_free_head+0x58/0xd0
+[ 2811.498082]  skb_release_data+0x17c/0x210
+[ 2811.498084]  consume_skb+0x4a/0xf0
+[ 2811.498088]  homa_copy_to_user+0x33b/0x6a0 [homa]
+[ 2811.498096]  homa_wait_shared+0x272/0x470 [homa]
+[ 2811.498102]  homa_recvmsg+0x39a/0x7c0 [homa]
+[ 2811.498111]  inet_recvmsg+0x122/0x130
+[ 2811.498114]  ? inet_recvmsg+0x122/0x130
+[ 2811.498117]  ? security_socket_recvmsg+0x70/0x1e0
+[ 2811.498121]  sock_recvmsg+0xc6/0xf0
+[ 2811.498124]  ? inet_sendmsg+0x7c/0x90
+[ 2811.498127]  ____sys_recvmsg+0xa0/0x240
+[ 2811.498130]  ? ____sys_sendmsg+0x328/0x3e0
+[ 2811.498134]  ___sys_recvmsg+0x90/0xf0
+[ 2811.498137]  ? psi_task_switch+0x12a/0x390
+[ 2811.498142]  __sys_recvmsg+0x90/0x100
+[ 2811.498145]  __x64_sys_recvmsg+0x1d/0x30
+[ 2811.498147]  x64_sys_call+0x630/0x2330
+[ 2811.498152]  do_syscall_64+0x81/0xbd0
+[ 2811.498154]  ? arch_exit_to_user_mode_prepare.isra.0+0xc2/0xe0
+[ 2811.498157]  ? do_syscall_64+0xb9/0xbd0
+[ 2811.498159]  ? sched_mm_cid_remote_clear+0xf9/0x120
+[ 2811.498161]  ? rseq_ip_fixup+0x90/0x160
+[ 2811.498164]  ? task_mm_cid_work+0x1ce/0x2a0
+[ 2811.498166]  ? __rseq_handle_notify_resume+0x39/0xb0
+[ 2811.498169]  ? arch_exit_to_user_mode_prepare.isra.0+0xc2/0xe0
+[ 2811.498171]  ? do_syscall_64+0xb9/0xbd0
+[ 2811.498173]  ? put_prev_entity+0x85/0x100
+[ 2811.498176]  ? psi_group_change+0x195/0x470
+[ 2811.498178]  ? put_prev_task_fair+0x22/0x50
+[ 2811.498180]  ? psi_task_switch+0x12a/0x390
+[ 2811.498183]  ? finish_task_switch.isra.0+0x9c/0x310
+[ 2811.498185]  ? rseq_get_rseq_cs.isra.0+0x16/0x240
+[ 2811.498187]  ? rseq_ip_fixup+0x90/0x160
+[ 2811.498190]  ? __rseq_handle_notify_resume+0x39/0xb0
+[ 2811.498192]  ? arch_exit_to_user_mode_prepare.isra.0+0xc2/0xe0
+[ 2811.498195]  ? do_syscall_64+0xb9/0xbd0
+[ 2811.498197]  ? arch_exit_to_user_mode_prepare.isra.0+0xc2/0xe0
+[ 2811.498199]  ? do_syscall_64+0xb9/0xbd0
+[ 2811.498201]  ? __rseq_handle_notify_resume+0x39/0xb0
+[ 2811.498203]  ? arch_exit_to_user_mode_prepare.isra.0+0xc2/0xe0
+[ 2811.498206]  ? do_syscall_64+0xb9/0xbd0
+[ 2811.498207]  ? irqentry_exit+0x43/0x50
+[ 2811.498210]  ? sysvec_call_function_single+0x54/0xd0
+[ 2811.498212]  entry_SYSCALL_64_after_hwframe+0x76/0x7e
+[ 2811.498215] RIP: 0033:0x78bbd1d2c0cb
+[ 2811.498217] Code: 0f 1f 80 00 00 00 00 89 55 e8 48 89 75 e0 89 7d ec e8 79 c5 f6 ff 8b 55 e8 48 8b 75 e0 41 89 c0 8b 7d ec b8 2f 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 35 48 63 d8 44 89 c7 e8 d2 c5 f6 ff 48 89 d8
+[ 2811.498218] RSP: 002b:000078bbcf3fac60 EFLAGS: 00000293 ORIG_RAX: 000000000000002f
+[ 2811.498220] RAX: ffffffffffffffda RBX: 00000282f678fbb7 RCX: 000078bbd1d2c0cb
+[ 2811.498221] RDX: 0000000000000000 RSI: 000078bbcf3fad00 RDI: 0000000000000003
+[ 2811.498222] RBP: 000078bbcf3fac80 R08: 0000000000000000 R09: 0000000000000000
+[ 2811.498223] R10: 0000000000000000 R11: 0000000000000293 R12: 000078bbcf3facd0
+[ 2811.498224] R13: 000078bbcf3fad80 R14: 000078bbcf3fada0 R15: 000078bbcf3fad00
+[ 2811.498226]  </TASK>
+[ 2811.498227] watchdog: BUG: soft lockup - CPU#1 stuck for 24s! [homa_spin_serve:9960]
+[ 2811.498231] Modules linked in: homa(OE) nfsv3 nfs_acl nfs lockd grace netfs cfg80211 sunrpc binfmt_misc nls_iso8859_1 ipmi_ssif intel_rapl_msr intel_rapl_common intel_uncore_frequency intel_uncore_frequency_common sb_edac x86_pkg_temp_thermal intel_powerclamp coretemp kvm_intel kvm i2c_i801 irqbypass i2c_smbus rapl mgag200 serio_raw intel_cstate i2c_mux mlx5_fwctl i2c_algo_bit ioatdma fwctl lpc_ich dca ipmi_si acpi_power_meter acpi_ipmi acpi_tad ipmi_devintf ipmi_msghandler mac_hid sch_fq_codel dm_multipath msr efi_pstore nfnetlink dmi_sysfs ip_tables x_tables autofs4 btrfs blake2b_generic raid10 raid456 async_raid6_recov async_memcpy async_pq async_xor async_tx xor raid6_pq raid1 raid0 linear mlx5_ib ib_uverbs macsec ib_core mlx5_core vga16fb polyval_clmulni mlxfw ghash_clmulni_intel psmouse vgastate psample ahci tls libahci pci_hyperv_intf wmi aesni_intel [last unloaded: homa(OE)]
+[ 2811.498269] CPU: 1 UID: 0 PID: 9960 Comm: homa_spin_serve Tainted: G           OEL      6.17.8-061708-generic #202511132139 PREEMPT(voluntary) 
+[ 2811.498273] Tainted: [O]=OOT_MODULE, [E]=UNSIGNED_MODULE, [L]=SOFTLOCKUP
+[ 2811.498274] Hardware name: HP ProLiant XL170r Gen9/ProLiant XL170r Gen9, BIOS U14 02/17/2017
+[ 2811.498275] RIP: 0010:native_queued_spin_lock_slowpath+0x2ce/0x330
+[ 2811.498279] Code: 05 48 63 f6 48 05 80 17 5c 9f 48 81 fe 00 20 00 00 73 43 48 03 04 f5 00 81 27 9e 48 89 10 8b 42 08 85 c0 75 09 f3 90 8b 42 08 <85> c0 74 f7 48 8b 32 48 85 f6 0f 84 70 ff ff ff 0f 0d 0e e9 68 ff
+[ 2811.498281] RSP: 0018:ffffd4e4001b8aa0 EFLAGS: 00000246
+[ 2811.498282] RAX: 0000000000000000 RBX: ffff8ef4b1b70000 RCX: ffff8ef4b1b70440
+[ 2811.498284] RDX: ffff8f033f4b3780 RSI: 0000000000000003 RDI: ffff8ef4b1b70440
+[ 2811.498285] RBP: ffffd4e4001b8ac8 R08: 0000000000080000 R09: ffff8f039fef2000
+[ 2811.498286] R10: 0000000000080000 R11: 0000000000000000 R12: 00000000000011c0
+[ 2811.498287] R13: 004315739593ff80 R14: ffff8ef492823062 R15: ffff8ef4b1b70440
+[ 2811.498288] FS:  000078bbd0bff6c0(0000) GS:ffff8f039fef2000(0000) knlGS:0000000000000000
+[ 2811.498290] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+[ 2811.498291] CR2: 0000645de85ab2a0 CR3: 00000001a5b44003 CR4: 00000000003726f0
+[ 2811.498292] Call Trace:
+[ 2811.498293]  <IRQ>
+[ 2811.498295]  _raw_spin_lock_bh+0x43/0x60
+[ 2811.498298]  homa_sock_lock_slow+0x61/0x150 [homa]
+[ 2811.498309]  homa_rpc_alloc_server+0x519/0x5e0 [homa]
+[ 2811.498318]  homa_dispatch_pkts+0x792/0xa30 [homa]
+[ 2811.498326]  homa_softirq+0x31f/0x590 [homa]
+[ 2811.498332]  ? homa_softirq+0x31f/0x590 [homa]
+[ 2811.498338]  ? raw_v4_input+0x155/0x280
+[ 2811.498342]  ip_protocol_deliver_rcu+0x1e7/0x210
+[ 2811.498344]  ? ip_protocol_deliver_rcu+0x1e7/0x210
+[ 2811.498347]  ip_local_deliver_finish+0x86/0x110
+[ 2811.498349]  ip_local_deliver+0x65/0x110
+[ 2811.498352]  ? ip_rcv_finish_core+0xd6/0x370
+[ 2811.498373]  ip_rcv+0x186/0x1a0
+[ 2811.498376]  __netif_receive_skb_one_core+0x8d/0xa0
+[ 2811.498378]  __netif_receive_skb+0x16/0x70
+[ 2811.498380]  ? __rcu_read_unlock+0x32/0x40
+[ 2811.498382]  process_backlog+0x90/0x160
+[ 2811.498384]  __napi_poll+0x32/0x200
+[ 2811.498386]  ? kmem_cache_free+0x430/0x4f0
+[ 2811.498389]  net_rx_action+0x20b/0x3f0
+[ 2811.498392]  ? rcu_do_batch+0x39f/0x580
+[ 2811.498395]  handle_softirqs+0xdc/0x330
+[ 2811.498398]  __do_softirq+0x10/0x18
+[ 2811.498401]  do_softirq.part.0+0x3f/0x80
+[ 2811.498403]  </IRQ>
+[ 2811.498404]  <TASK>
+[ 2811.498405]  __local_bh_enable_ip+0x6a/0x70
+[ 2811.498407]  _raw_spin_unlock_bh+0x1d/0x30
+[ 2811.498409]  homa_recvmsg+0x23b/0x7c0 [homa]
+[ 2811.498417]  ? __slab_free+0xde/0x290
+[ 2811.498420]  inet_recvmsg+0x122/0x130
+[ 2811.498423]  ? inet_recvmsg+0x122/0x130
+[ 2811.498426]  ? security_socket_recvmsg+0x70/0x1e0
+[ 2811.498429]  sock_recvmsg+0xc6/0xf0
+[ 2811.498433]  ____sys_recvmsg+0xa0/0x240
+[ 2811.498437]  ___sys_recvmsg+0x90/0xf0
+[ 2811.498441]  __sys_recvmsg+0x90/0x100
+[ 2811.498445]  __x64_sys_recvmsg+0x1d/0x30
+[ 2811.498447]  x64_sys_call+0x630/0x2330
+[ 2811.498451]  do_syscall_64+0x81/0xbd0
+[ 2811.498453]  ? finish_task_switch.isra.0+0x9c/0x310
+[ 2811.498455]  ? sched_mm_cid_remote_clear+0xf9/0x120
+[ 2811.498457]  ? rseq_get_rseq_cs.isra.0+0x16/0x240
+[ 2811.498459]  ? rseq_ip_fixup+0x90/0x160
+[ 2811.498462]  ? restore_fpregs_from_fpstate+0x46/0xe0
+[ 2811.498465]  ? switch_fpu_return+0x5c/0xf0
+[ 2811.498467]  ? arch_exit_to_user_mode_prepare.isra.0+0xc2/0xe0
+[ 2811.498470]  ? do_syscall_64+0xb9/0xbd0
+[ 2811.498472]  ? update_load_avg+0x8f/0x420
+[ 2811.498474]  ? resched_curr_lazy+0x15/0x40
+[ 2811.498476]  ? update_curr+0x10c/0x1d0
+[ 2811.498480]  ? put_prev_entity+0x85/0x100
+[ 2811.498482]  ? psi_group_change+0x195/0x470
+[ 2811.498485]  ? put_prev_task_fair+0x22/0x50
+[ 2811.498488]  ? psi_task_switch+0x12a/0x390
+[ 2811.498491]  ? finish_task_switch.isra.0+0x9c/0x310
+[ 2811.498493]  ? sched_mm_cid_remote_clear+0xf9/0x120
+[ 2811.498495]  ? rseq_get_rseq_cs.isra.0+0x16/0x240
+[ 2811.498497]  ? rseq_ip_fixup+0x90/0x160
+[ 2811.498499]  ? restore_fpregs_from_fpstate+0x46/0xe0
+[ 2811.498501]  ? switch_fpu_return+0x5c/0xf0
+[ 2811.498503]  ? arch_exit_to_user_mode_prepare.isra.0+0xc2/0xe0
+[ 2811.498506]  ? do_syscall_64+0xb9/0xbd0
+[ 2811.498508]  ? arch_exit_to_user_mode_prepare.isra.0+0xc2/0xe0
+[ 2811.498511]  ? do_syscall_64+0xb9/0xbd0
+[ 2811.498512]  ? sysvec_apic_timer_interrupt+0x54/0xd0
+[ 2811.498515]  entry_SYSCALL_64_after_hwframe+0x76/0x7e
+[ 2811.498517] RIP: 0033:0x78bbd1d2c0cb
+[ 2811.498519] Code: 0f 1f 80 00 00 00 00 89 55 e8 48 89 75 e0 89 7d ec e8 79 c5 f6 ff 8b 55 e8 48 8b 75 e0 41 89 c0 8b 7d ec b8 2f 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 35 48 63 d8 44 89 c7 e8 d2 c5 f6 ff 48 89 d8
+[ 2811.498520] RSP: 002b:000078bbd0bfdc60 EFLAGS: 00000293 ORIG_RAX: 000000000000002f
+[ 2811.498522] RAX: ffffffffffffffda RBX: 000002862af18876 RCX: 000078bbd1d2c0cb
+[ 2811.498523] RDX: 0000000000000000 RSI: 000078bbd0bfdd00 RDI: 0000000000000003
+[ 2811.498524] RBP: 000078bbd0bfdc80 R08: 0000000000000000 R09: 0000000000000000
+[ 2811.498525] R10: 0000000000000000 R11: 0000000000000293 R12: 000078bbd0bfdcd0
+[ 2811.498526] R13: 000078bbd0bfdd80 R14: 000078bbd0bfdda0 R15: 000078bbd0bfdd00
+[ 2811.498529]  </TASK>
+[ 2819.497687] watchdog: BUG: soft lockup - CPU#3 stuck for 23s! [homa_spin_serve:9962]
+[ 2819.497692] Modules linked in: homa(OE) nfsv3 nfs_acl nfs lockd grace netfs cfg80211 sunrpc binfmt_misc nls_iso8859_1 ipmi_ssif intel_rapl_msr intel_rapl_common intel_uncore_frequency intel_uncore_frequency_common sb_edac x86_pkg_temp_thermal intel_powerclamp coretemp kvm_intel kvm i2c_i801 irqbypass i2c_smbus rapl mgag200 serio_raw intel_cstate i2c_mux mlx5_fwctl i2c_algo_bit ioatdma fwctl lpc_ich dca ipmi_si acpi_power_meter acpi_ipmi acpi_tad ipmi_devintf ipmi_msghandler mac_hid sch_fq_codel dm_multipath msr efi_pstore nfnetlink dmi_sysfs ip_tables x_tables autofs4 btrfs blake2b_generic raid10 raid456 async_raid6_recov async_memcpy async_pq async_xor async_tx xor raid6_pq raid1 raid0 linear mlx5_ib ib_uverbs macsec ib_core mlx5_core vga16fb polyval_clmulni mlxfw ghash_clmulni_intel psmouse vgastate psample ahci tls libahci pci_hyperv_intf wmi aesni_intel [last unloaded: homa(OE)]
+[ 2819.497738] CPU: 3 UID: 0 PID: 9962 Comm: homa_spin_serve Tainted: G           OEL      6.17.8-061708-generic #202511132139 PREEMPT(voluntary) 
+[ 2819.497741] Tainted: [O]=OOT_MODULE, [E]=UNSIGNED_MODULE, [L]=SOFTLOCKUP
+[ 2819.497742] Hardware name: HP ProLiant XL170r Gen9/ProLiant XL170r Gen9, BIOS U14 02/17/2017
+[ 2819.497743] RIP: 0010:native_queued_spin_lock_slowpath+0x2ce/0x330
+[ 2819.497750] Code: 05 48 63 f6 48 05 80 17 5c 9f 48 81 fe 00 20 00 00 73 43 48 03 04 f5 00 81 27 9e 48 89 10 8b 42 08 85 c0 75 09 f3 90 8b 42 08 <85> c0 74 f7 48 8b 32 48 85 f6 0f 84 70 ff ff ff 0f 0d 0e e9 68 ff
+[ 2819.497752] RSP: 0018:ffffd4e400220a58 EFLAGS: 00000246
+[ 2819.497754] RAX: 0000000000000000 RBX: ffff8ef4b1b70000 RCX: ffff8ef4b1b70440
+[ 2819.497755] RDX: ffff8f033f5b3780 RSI: 0000000000000001 RDI: ffff8ef4b1b70440
+[ 2819.497756] RBP: ffffd4e400220a80 R08: 0000000000100000 R09: ffff8f039fff2000
+[ 2819.497757] R10: 0000000000100000 R11: 0000000000000000 R12: 0000000000000003
+[ 2819.497758] R13: 004315780b609bca R14: ffff8ef45ecce862 R15: ffff8ef4b1b70000
+[ 2819.497759] FS:  000078bbcfbfd6c0(0000) GS:ffff8f039fff2000(0000) knlGS:0000000000000000
+[ 2819.497761] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+[ 2819.497762] CR2: 000078bbd1177310 CR3: 00000001a5b44004 CR4: 00000000003726f0
+[ 2819.497763] Call Trace:
+[ 2819.497765]  <IRQ>
+[ 2819.497768]  _raw_spin_lock_bh+0x43/0x60
+[ 2819.497772]  homa_sock_lock_slow+0x61/0x150 [homa]
+[ 2819.497784]  homa_rpc_reap+0x23a/0x9a0 [homa]
+[ 2819.497792]  ? kfree_skbmem+0x7d/0xa0
+[ 2819.497795]  ? consume_skb+0x52/0xf0
+[ 2819.497799]  homa_dispatch_pkts+0x2c3/0xa30 [homa]
+[ 2819.497808]  homa_softirq+0x31f/0x590 [homa]
+[ 2819.497815]  ? homa_softirq+0x31f/0x590 [homa]
+[ 2819.497820]  ? raw_v4_input+0x155/0x280
+[ 2819.497824]  ip_protocol_deliver_rcu+0x1e7/0x210
+[ 2819.497827]  ? ip_protocol_deliver_rcu+0x1e7/0x210
+[ 2819.497829]  ip_local_deliver_finish+0x86/0x110
+[ 2819.497832]  ip_local_deliver+0x65/0x110
+[ 2819.497834]  ? ip_rcv_finish_core+0xd6/0x370
+[ 2819.497837]  ip_rcv+0x186/0x1a0
+[ 2819.497839]  __netif_receive_skb_one_core+0x8d/0xa0
+[ 2819.497842]  __netif_receive_skb+0x16/0x70
+[ 2819.497844]  ? __rcu_read_unlock+0x32/0x40
+[ 2819.497846]  process_backlog+0x90/0x160
+[ 2819.497848]  __napi_poll+0x32/0x200
+[ 2819.497850]  net_rx_action+0x20b/0x3f0
+[ 2819.497853]  handle_softirqs+0xdc/0x330
+[ 2819.497857]  __do_softirq+0x10/0x18
+[ 2819.497859]  do_softirq.part.0+0x3f/0x80
+[ 2819.497861]  </IRQ>
+[ 2819.497862]  <TASK>
+[ 2819.497863]  __local_bh_enable_ip+0x6a/0x70
+[ 2819.497865]  _raw_spin_unlock_bh+0x1d/0x30
+[ 2819.497867]  homa_copy_to_user+0xf3/0x6a0 [homa]
+[ 2819.497873]  ? __free_frozen_pages+0x21b/0x7b0
+[ 2819.497879]  homa_wait_shared+0x272/0x470 [homa]
+[ 2819.497885]  homa_recvmsg+0x39a/0x7c0 [homa]
+[ 2819.497893]  inet_recvmsg+0x122/0x130
+[ 2819.497896]  ? inet_recvmsg+0x122/0x130
+[ 2819.497899]  ? security_socket_recvmsg+0x70/0x1e0
+[ 2819.497902]  sock_recvmsg+0xc6/0xf0
+[ 2819.497906]  ____sys_recvmsg+0xa0/0x240
+[ 2819.497909]  ___sys_recvmsg+0x90/0xf0
+[ 2819.497913]  __sys_recvmsg+0x90/0x100
+[ 2819.497917]  __x64_sys_recvmsg+0x1d/0x30
+[ 2819.497919]  x64_sys_call+0x630/0x2330
+[ 2819.497923]  do_syscall_64+0x81/0xbd0
+[ 2819.497926]  ? psi_task_switch+0x12a/0x390
+[ 2819.497930]  ? finish_task_switch.isra.0+0x9c/0x310
+[ 2819.497934]  ? sched_mm_cid_remote_clear+0xf9/0x120
+[ 2819.497936]  ? rseq_get_rseq_cs.isra.0+0x16/0x240
+[ 2819.497939]  ? rseq_ip_fixup+0x90/0x160
+[ 2819.497941]  ? __rseq_handle_notify_resume+0x39/0xb0
+[ 2819.497943]  ? arch_exit_to_user_mode_prepare.isra.0+0xc2/0xe0
+[ 2819.497946]  ? do_syscall_64+0xb9/0xbd0
+[ 2819.497948]  ? __rseq_handle_notify_resume+0x39/0xb0
+[ 2819.497950]  ? arch_exit_to_user_mode_prepare.isra.0+0xc2/0xe0
+[ 2819.497952]  ? do_syscall_64+0xb9/0xbd0
+[ 2819.497954]  ? irqentry_exit+0x43/0x50
+[ 2819.497957]  ? sysvec_apic_timer_interrupt+0x54/0xd0
+[ 2819.497959]  entry_SYSCALL_64_after_hwframe+0x76/0x7e
+[ 2819.497962] RIP: 0033:0x78bbd1d2c0cb
+[ 2819.497964] Code: 0f 1f 80 00 00 00 00 89 55 e8 48 89 75 e0 89 7d ec e8 79 c5 f6 ff 8b 55 e8 48 8b 75 e0 41 89 c0 8b 7d ec b8 2f 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 35 48 63 d8 44 89 c7 e8 d2 c5 f6 ff 48 89 d8
+[ 2819.497965] RSP: 002b:000078bbcfbfbc60 EFLAGS: 00000293 ORIG_RAX: 000000000000002f
+[ 2819.497967] RAX: ffffffffffffffda RBX: 00000284638d556b RCX: 000078bbd1d2c0cb
+[ 2819.497968] RDX: 0000000000000000 RSI: 000078bbcfbfbd00 RDI: 0000000000000003
+[ 2819.497969] RBP: 000078bbcfbfbc80 R08: 0000000000000000 R09: 0000000000000000
+[ 2819.497970] R10: 0000000000000000 R11: 0000000000000293 R12: 000078bbcfbfbcd0
+[ 2819.497971] R13: 000078bbcfbfbd80 R14: 000078bbcfbfbda0 R15: 000078bbcfbfbd00
+[ 2819.497973]  </TASK>
+[ 2823.497599] watchdog: BUG: soft lockup - CPU#6 stuck for 22s! [swapper/6:0]
+[ 2823.497604] Modules linked in: homa(OE) nfsv3 nfs_acl nfs lockd grace netfs cfg80211 sunrpc binfmt_misc nls_iso8859_1 ipmi_ssif intel_rapl_msr intel_rapl_common intel_uncore_frequency intel_uncore_frequency_common sb_edac x86_pkg_temp_thermal intel_powerclamp coretemp kvm_intel kvm i2c_i801 irqbypass i2c_smbus rapl mgag200 serio_raw intel_cstate i2c_mux mlx5_fwctl i2c_algo_bit ioatdma fwctl lpc_ich dca ipmi_si acpi_power_meter acpi_ipmi acpi_tad ipmi_devintf ipmi_msghandler mac_hid sch_fq_codel dm_multipath msr efi_pstore nfnetlink dmi_sysfs ip_tables x_tables autofs4 btrfs blake2b_generic raid10 raid456 async_raid6_recov async_memcpy async_pq async_xor async_tx xor raid6_pq raid1 raid0 linear mlx5_ib ib_uverbs macsec ib_core mlx5_core vga16fb polyval_clmulni mlxfw ghash_clmulni_intel psmouse vgastate psample ahci tls libahci pci_hyperv_intf wmi aesni_intel [last unloaded: homa(OE)]
+[ 2823.497649] CPU: 6 UID: 0 PID: 0 Comm: swapper/6 Tainted: G           OEL      6.17.8-061708-generic #202511132139 PREEMPT(voluntary) 
+[ 2823.497653] Tainted: [O]=OOT_MODULE, [E]=UNSIGNED_MODULE, [L]=SOFTLOCKUP
+[ 2823.497654] Hardware name: HP ProLiant XL170r Gen9/ProLiant XL170r Gen9, BIOS U14 02/17/2017
+[ 2823.497655] RIP: 0010:native_queued_spin_lock_slowpath+0x77/0x330
+[ 2823.497661] Code: 00 00 f0 0f ba 29 08 0f 92 c2 8b 01 0f b6 d2 c1 e2 08 30 e4 09 d0 3d ff 00 00 00 77 60 85 c0 74 10 0f b6 01 84 c0 74 09 f3 90 <0f> b6 01 84 c0 75 f7 b8 01 00 00 00 66 89 01 31 c0 31 d2 31 c9 31
+[ 2823.497663] RSP: 0018:ffffd4e4002bca40 EFLAGS: 00000202
+[ 2823.497665] RAX: 0000000000000001 RBX: ffff8ef4353baf80 RCX: ffff8ef4353baf80
+[ 2823.497666] RDX: 0000000000000000 RSI: 0000000000000001 RDI: ffff8ef4353baf80
+[ 2823.497667] RBP: ffffd4e4002bca48 R08: 0000000000000000 R09: 0000000000000000
+[ 2823.497668] R10: 0000000000000000 R11: 0000000000000000 R12: ffff8ef43c7845b0
+[ 2823.497669] R13: 0043157a46391bc8 R14: 0000000000000006 R15: ffff8ef43c784400
+[ 2823.497670] FS:  0000000000000000(0000) GS:ffff8f03a0172000(0000) knlGS:0000000000000000
+[ 2823.497671] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+[ 2823.497672] CR2: 00007d90823e5b68 CR3: 0000000497840006 CR4: 00000000003726f0
+[ 2823.497674] Call Trace:
+[ 2823.497675]  <IRQ>
+[ 2823.497676]  ? _raw_spin_lock_bh+0x43/0x60
+[ 2823.497682]  homa_pool_lock_slow+0x5d/0x140 [homa]
+[ 2823.497693]  homa_rpc_end.part.0+0x22b/0x250 [homa]
+[ 2823.497701]  homa_rpc_abort+0x17c/0x1a0 [homa]
+[ 2823.497708]  homa_abort_rpcs+0x15a/0x210 [homa]
+[ 2823.497713]  ? homa_abort_rpcs+0x15a/0x210 [homa]
+[ 2823.497720]  homa_err_handler_v4+0xc8/0x120 [homa]
+[ 2823.497727]  ? raw_icmp_error+0x14b/0x2c0
+[ 2823.497731]  icmp_socket_deliver+0x66/0xc0
+[ 2823.497733]  icmp_unreach+0xca/0x350
+[ 2823.497734]  ? raw_v4_input+0x155/0x280
+[ 2823.497737]  icmp_rcv+0x260/0x3f0
+[ 2823.497739]  ip_protocol_deliver_rcu+0x1e7/0x210
+[ 2823.497742]  ip_local_deliver_finish+0x86/0x110
+[ 2823.497745]  ip_local_deliver+0x65/0x110
+[ 2823.497747]  ? ip_rcv_finish_core+0xd6/0x370
+[ 2823.497749]  ip_rcv+0x186/0x1a0
+[ 2823.497752]  ? ttwu_do_activate+0x8f/0x270
+[ 2823.497755]  ? sched_clock_cpu+0xb/0x40
+[ 2823.497757]  __netif_receive_skb_one_core+0x8d/0xa0
+[ 2823.497760]  __netif_receive_skb+0x16/0x70
+[ 2823.497761]  process_backlog+0x90/0x160
+[ 2823.497763]  __napi_poll+0x32/0x200
+[ 2823.497765]  net_rx_action+0x20b/0x3f0
+[ 2823.497766]  ? __run_timers+0x237/0x2c0
+[ 2823.497771]  handle_softirqs+0xdc/0x330
+[ 2823.497776]  __do_softirq+0x10/0x18
+[ 2823.497778]  do_softirq.part.0+0x3f/0x80
+[ 2823.497780]  </IRQ>
+[ 2823.497781]  <TASK>
+[ 2823.497781]  do_softirq+0x1a/0x30
+[ 2823.497784]  flush_smp_call_function_queue+0x66/0x80
+[ 2823.497787]  do_idle+0xa9/0xe0
+[ 2823.497791]  cpu_startup_entry+0x29/0x30
+[ 2823.497794]  start_secondary+0x125/0x170
+[ 2823.497796]  ? soft_restart_cpu+0x14/0x14
+[ 2823.497799]  common_startup_64+0x13e/0x141
+[ 2823.497801]  </TASK>

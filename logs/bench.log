@@ -1,0 +1,48 @@
+# nic node0: variant=main ko_md5=6c887f0f71c4 kernel=6.17.8-061708-generic cpus_possible=0-19 online=20 gov=performance homa:25000,60000,480000,10000 coalesce=0/1 rps=fffff
+# nic node2: variant=main ko_md5=6c887f0f71c4 kernel=6.17.8-061708-generic cpus_possible=0-19 online=20 gov=performance homa:25000,60000,480000,10000 coalesce=0/1 rps=fffff
+# nic node1: variant=main ko_md5=6c887f0f71c4 kernel=6.17.8-061708-generic cpus_possible=0-19 online=20 gov=performance homa:25000,60000,480000,10000 coalesce=0/1 rps=fffff
+RUN main rate=200000 clients=4 bpages=256 client_sent=5217251 client_done=250295 client_achieved=2086 client_lost=2622091 client_dropped=90796918 requests_received=0 buffer_alloc_failures=0 bpool_lock_misses=0 bpool_lock_miss_cycles=0 dropped_data_no_bufs=0 server_rpc_discards=0 peak_unanswered=62708 soft_lockups=4
+RECOVER main light=600 seconds=1 achieved=597
+END main soft_lockups=4
+# nic node0: variant=fix ko_md5=fefa4815fc26 kernel=6.17.8-061708-generic cpus_possible=0-19 online=20 gov=performance homa:25000,60000,480000,10000 coalesce=0/1 rps=fffff
+# nic node2: variant=fix ko_md5=fefa4815fc26 kernel=6.17.8-061708-generic cpus_possible=0-19 online=20 gov=performance homa:25000,60000,480000,10000 coalesce=0/1 rps=fffff
+# nic node1: variant=fix ko_md5=fefa4815fc26 kernel=6.17.8-061708-generic cpus_possible=0-19 online=20 gov=performance homa:25000,60000,480000,10000 coalesce=0/1 rps=fffff
+RUN fix rate=200000 clients=4 bpages=256 client_sent=4706971 client_done=696844 client_achieved=5807 client_lost=1743580 client_dropped=91281325 requests_received=1997734 buffer_alloc_failures=958086 bpool_lock_misses=7238 bpool_lock_miss_cycles=2893770 dropped_data_no_bufs=1007886484 server_rpc_discards=391659 peak_unanswered=882092 soft_lockups=0
+RECOVER fix light=600 seconds=5 achieved=617
+END fix soft_lockups=0
+# nic node0: variant=main ko_md5=6c887f0f71c4 kernel=6.17.8-061708-generic cpus_possible=0-19 online=20 gov=performance homa:25000,60000,480000,10000 coalesce=0/1 rps=fffff
+# nic node2: variant=main ko_md5=6c887f0f71c4 kernel=6.17.8-061708-generic cpus_possible=0-19 online=20 gov=performance homa:25000,60000,480000,10000 coalesce=0/1 rps=fffff
+# nic node1: variant=main ko_md5=6c887f0f71c4 kernel=6.17.8-061708-generic cpus_possible=0-19 online=20 gov=performance homa:25000,60000,480000,10000 coalesce=0/1 rps=fffff
+RUN main rate=200000 clients=4 bpages=256 client_sent=35210387 client_done=832944 client_achieved=6941 client_lost=32009166 client_dropped=60800185 requests_received=1561630 buffer_alloc_failures=84109 bpool_lock_misses=78309 bpool_lock_miss_cycles=905639212886 dropped_data_no_bufs=88936080 server_rpc_discards=225809 peak_unanswered=69139 soft_lockups=6
+RECOVER main light=600 seconds=1 achieved=633
+END main soft_lockups=6
+# nic node0: variant=fix ko_md5=fefa4815fc26 kernel=6.17.8-061708-generic cpus_possible=0-19 online=20 gov=performance homa:25000,60000,480000,10000 coalesce=0/1 rps=fffff
+# nic node2: variant=fix ko_md5=fefa4815fc26 kernel=6.17.8-061708-generic cpus_possible=0-19 online=20 gov=performance homa:25000,60000,480000,10000 coalesce=0/1 rps=fffff
+# nic node1: variant=fix ko_md5=fefa4815fc26 kernel=6.17.8-061708-generic cpus_possible=0-19 online=20 gov=performance homa:25000,60000,480000,10000 coalesce=0/1 rps=fffff
+RUN fix rate=200000 clients=4 bpages=256 client_sent=4921999 client_done=831777 client_achieved=6932 client_lost=1786615 client_dropped=91090243 requests_received=2065583 buffer_alloc_failures=861842 bpool_lock_misses=5773 bpool_lock_miss_cycles=2540142 dropped_data_no_bufs=906640952 server_rpc_discards=797711 peak_unanswered=156783 soft_lockups=0
+RECOVER fix light=600 seconds=1 achieved=620
+END fix soft_lockups=0
+# nic node0: variant=main ko_md5=6c887f0f71c4 kernel=6.17.8-061708-generic cpus_possible=0-19 online=20 gov=performance homa:25000,60000,480000,10000 coalesce=0/1 rps=fffff
+# nic node2: variant=main ko_md5=6c887f0f71c4 kernel=6.17.8-061708-generic cpus_possible=0-19 online=20 gov=performance homa:25000,60000,480000,10000 coalesce=0/1 rps=fffff
+# nic node1: variant=main ko_md5=6c887f0f71c4 kernel=6.17.8-061708-generic cpus_possible=0-19 online=20 gov=performance homa:25000,60000,480000,10000 coalesce=0/1 rps=fffff
+RUN main rate=200000 clients=4 bpages=256 client_sent=7556170 client_done=79811 client_achieved=665 client_lost=5179617 client_dropped=88438418 requests_received=602270 buffer_alloc_failures=82345 bpool_lock_misses=84184 bpool_lock_miss_cycles=1161056096994 dropped_data_no_bufs=87017232 server_rpc_discards=98559 peak_unanswered=62254 soft_lockups=4
+RECOVER main light=600 seconds=1 achieved=673
+END main soft_lockups=4
+# nic node0: variant=fix ko_md5=fefa4815fc26 kernel=6.17.8-061708-generic cpus_possible=0-19 online=20 gov=performance homa:25000,60000,480000,10000 coalesce=0/1 rps=fffff
+# nic node2: variant=fix ko_md5=fefa4815fc26 kernel=6.17.8-061708-generic cpus_possible=0-19 online=20 gov=performance homa:25000,60000,480000,10000 coalesce=0/1 rps=fffff
+# nic node1: variant=fix ko_md5=fefa4815fc26 kernel=6.17.8-061708-generic cpus_possible=0-19 online=20 gov=performance homa:25000,60000,480000,10000 coalesce=0/1 rps=fffff
+RUN fix rate=200000 clients=4 bpages=256 client_sent=4704633 client_done=599451 client_achieved=4994 client_lost=1819221 client_dropped=91305551 requests_received=1863363 buffer_alloc_failures=898416 bpool_lock_misses=6400 bpool_lock_miss_cycles=2552814 dropped_data_no_bufs=945138892 server_rpc_discards=504527 peak_unanswered=827784 soft_lockups=0
+RECOVER fix light=600 seconds=1 achieved=540
+END fix soft_lockups=0
+# nic node0: variant=main ko_md5=6c887f0f71c4 kernel=6.17.8-061708-generic cpus_possible=0-19 online=20 gov=performance homa:25000,60000,480000,10000 coalesce=0/1 rps=fffff
+# nic node2: variant=main ko_md5=6c887f0f71c4 kernel=6.17.8-061708-generic cpus_possible=0-19 online=20 gov=performance homa:25000,60000,480000,10000 coalesce=0/1 rps=fffff
+# nic node1: variant=main ko_md5=6c887f0f71c4 kernel=6.17.8-061708-generic cpus_possible=0-19 online=20 gov=performance homa:25000,60000,480000,10000 coalesce=0/1 rps=fffff
+RUN main rate=200000 clients=4 bpages=256 client_sent=15703669 client_done=11955137 client_achieved=99625 client_lost=1318796 client_dropped=80319980 requests_received=12682080 buffer_alloc_failures=7637 bpool_lock_misses=7416 bpool_lock_miss_cycles=376823592 dropped_data_no_bufs=8027812 server_rpc_discards=105142 peak_unanswered=1112 soft_lockups=0
+RECOVER main light=600 seconds=1 achieved=643
+END main soft_lockups=0
+# nic node0: variant=fix ko_md5=fefa4815fc26 kernel=6.17.8-061708-generic cpus_possible=0-19 online=20 gov=performance homa:25000,60000,480000,10000 coalesce=0/1 rps=fffff
+# nic node2: variant=fix ko_md5=fefa4815fc26 kernel=6.17.8-061708-generic cpus_possible=0-19 online=20 gov=performance homa:25000,60000,480000,10000 coalesce=0/1 rps=fffff
+# nic node1: variant=fix ko_md5=fefa4815fc26 kernel=6.17.8-061708-generic cpus_possible=0-19 online=20 gov=performance homa:25000,60000,480000,10000 coalesce=0/1 rps=fffff
+RUN fix rate=200000 clients=4 bpages=256 client_sent=4546470 client_done=450264 client_achieved=3752 client_lost=1875419 client_dropped=91454560 requests_received=1704890 buffer_alloc_failures=933034 bpool_lock_misses=7261 bpool_lock_miss_cycles=2943489 dropped_data_no_bufs=981552820 server_rpc_discards=398415 peak_unanswered=874495 soft_lockups=0
+RECOVER fix light=600 seconds=5 achieved=589
+END fix soft_lockups=0
